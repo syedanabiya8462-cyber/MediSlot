@@ -47,7 +47,9 @@ MediSlot is a full-stack doctor appointment booking application that allows pati
 
 **Database**
 - MySQL
+- TiDB Cloud (MySQL-compatible cloud database)
 - MySQL2
+- Database-level constraints for preventing duplicate active appointment slots
 
 **Development Tools**
 - Visual Studio Code
@@ -55,6 +57,55 @@ MediSlot is a full-stack doctor appointment booking application that allows pati
 - Docker
 - Vite
 
+## Deployment Architecture
+
+MediSlot is deployed using cloud hosting services.
+
+| Component | Platform |
+|---|---|
+| Frontend | Render Static Site |
+| Backend | Render Web Service |
+| Database | TiDB Cloud |
+| Source Code | GitHub |
+
+## Application Screenshots
+
+### Homepage
+![MediSlot Homepage](screenshots/homepage.png)
+
+### Doctors Listing
+![Doctors Listing](screenshots/doctors.png)
+
+### Patient Dashboard
+![Patient Dashboard](screenshots/patient-dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### Admin Doctor Management
+![Admin Doctor Management](screenshots/admin-doctors.png)
+
+### Architecture
+
+```text
+           Patient / Admin
+                  |
+                  v
+          React Frontend
+             (Render)
+                  |
+                  | REST API Requests
+                  v
+         Node.js + Express
+             (Render)
+                  |
+                  | Secure TLS Connection
+                  v
+           TiDB Cloud
+          (MySQL Database)
+```
+
+The frontend communicates with the backend through REST APIs, while the backend securely connects to the cloud-hosted database.
 ## Project Structure
 
 ```text
@@ -172,14 +223,29 @@ Admin Login → Admin Dashboard → View Appointments → Update Appointment Sta
 - Email and SMS appointment notifications.
 - Doctor-specific dashboards.
 - Patient medical history management.
-- Deployment to cloud hosting platforms.
+- Improved appointment reminders and notifications.
+- Enhanced reporting and analytics for administrators.
 
 ## Author
 
 **Syeda Nabiya Sulthana**
 
-Full Stack Developer | MERN Stack Developer
+Full Stack Developer
+
+**Technical Skills:** React.js, JavaScript, Node.js, Express.js, MySQL, REST APIs, Git and GitHub.
 
 ## License
 
 This project was developed as a full-stack development course project.
+
+## Live Demo
+
+**MediSlot is deployed and available online!**
+
+- **Frontend:** https://medislot-frontend-sqem.onrender.com
+- **Backend API:** https://medislot-bhph.onrender.com
+- **Database:** TiDB Cloud
+
+Open the live application and explore the patient and administrator workflows.
+
+*Note: The backend is hosted on Render's free tier, so the first request after inactivity may take some time to respond.*
