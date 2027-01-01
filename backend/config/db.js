@@ -1,10 +1,6 @@
 
 const mysql = require("mysql2");
 
-console.log("DB_HOST:", process.env.DB_HOST);
-console.log("DB_USER:", process.env.DB_USER);
-console.log("DB_NAME:", process.env.DB_NAME);
-
 const db = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
@@ -15,6 +11,9 @@ const db = mysql.createPool({
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
+    ssl: {
+        minVersion: "TLSv1.2"
+    },
 
     // MySQL authentication settings
     allowPublicKeyRetrieval: true
@@ -23,7 +22,7 @@ const db = mysql.createPool({
 // Test database connection
 db.getConnection((err, connection) => {
     if (err) {
-        console.log("Database connection failed:", err.message);
+        console.error("Database connection failed:", err.message);
         return;
     }
 

@@ -31,3 +31,8 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Local certificates and database exports
+certificates/
+database/*_data.sql
+database/medislot_schema_utf8.sql
